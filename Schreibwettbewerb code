@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>WordwideBooks - Wettbewerb</title>
+    <style>
+        :root {
+            --paper: #fdfaf3;
+            --ink: #2c1e1a;
+            --accent: #a67c52;
+            --sepia-dark: #5d4037;
+        }
+
+        body {
+            background-color: #dccdb4;
+            color: var(--ink);
+            font-family: 'Hoefler Text', 'Baskerville', 'Georgia', serif;
+            line-height: 1.6;
+            margin: 0;
+            padding: 10px;
+            display: flex;
+            justify-content: center;
+        }
+
+        .book-container {
+            background-color: var(--paper);
+            max-width: 600px;
+            width: 100%;
+            padding: 30px 20px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.15);
+            border-radius: 4px;
+            border-right: 2px solid #e0d5c5;
+            position: relative;
+        }
+
+        /* Der Buchrücken-Effekt links */
+        .book-container::before {
+            content: "";
+            position: absolute;
+            left: 0;
+            top: 0;
+            bottom: 0;
+            width: 8px;
+            background: linear-gradient(to right, #4e342e, #6d4c41);
+            border-radius: 4px 0 0 4px;
+        }
+
+        header {
+            text-align: center;
+            margin-bottom: 40px;
+            border-bottom: 1px double var(--accent);
+            padding-bottom: 20px;
+        }
+
+        /* Die gewünschte getrennte Überschrift */
+        h1 {
+            font-family: 'Courier New', Courier, monospace;
+            font-size: 2.8rem;
+            line-height: 0.9;
+            margin: 0;
+            text-transform: uppercase;
+            color: var(--sepia-dark);
+            letter-spacing: -1px;
+        }
+
+        h1 span {
+            display: block;
+            font-size: 2.2rem;
+            letter-spacing: 4px;
+        }
+
+        .intro {
+            font-size: 1.05rem;
+            text-align: justify;
+            margin-bottom: 30px;
+        }
+
+        .highlight-box {
+            border: 1px solid var(--accent);
+            padding: 15px;
+            margin: 20px 0;
+            background-color: #f9f3e9;
+        }
+
+        /* Akkordeon Design */
+        .btn-toggle {
+            background-color: var(--sepia-dark);
+            color: white;
+            width: 100%;
+            padding: 15px;
+            border: none;
+            text-align: left;
+            font-size: 1.1rem;
+            font-weight: bold;
+            cursor: pointer;
+            margin-top: 10px;
+            display: flex;
+            justify-content: space-between;
+            transition: background 0.3s;
+        }
+
+        .btn-toggle:hover { background-color: var(--accent); }
+
+        .content-panel {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.3s ease-out;
+            background: #fff;
+            border: 1px solid #eee;
+        }
+
+        .inner-text { padding: 20px; font-size: 0.95rem; }
+
+        footer {
+            text-align: center;
+            margin-top: 40px;
+            font-size: 0.8rem;
+            color: #888;
+        }
+
+        a { color: var(--accent); text-decoration: underline; }
+    </style>
+</head>
+<body>
+
+<div class="book-container">
+    <header>
+        <h1>Wordwide<br><span>Books</span></h1>
+        <p><em>Schreibwettbewerb 2026</em></p>
+    </header>
+
+    <div class="intro">
+        Unser jährlicher ganz kurzer Schreibwettbewerb geht in die nächste Runde! Während einen Roman zu schreiben eine große Hürde darstellt, verhält es sich mit Kurzgeschichten anders. Kurzgeschichten sollten spontan und leichtfüßig sein! Deshalb möchten wir dich motivieren, heute noch anzufangen.
+    </div>
+
+    <div class="highlight-box">
+        <strong>Die Dauer:</strong><br>
+        Die Kurzgeschichte lebt von Spontaneität! Einreichung nur zwischen dem <strong>01.02. und 04.02.</strong> möglich!
+    </div>
+
+    <button class="btn-toggle">Einreichen <span>+</span></button>
+    <div class="content-panel">
+        <div class="inner-text">
+            Sende deine Geschichte bis zum 4. Februar per Mail an: <br>
+            <strong><a href="mailto:mainzbuchhandlungcafee@gmail.com">mainzbuchhandlungcafee@gmail.com</a></strong><br><br>
+            Bitte gib deinen vollen Namen an. Bei Fragen schreib uns einfach!
+        </div>
+    </div>
+
+    <button class="btn-toggle">Preise <span>+</span></button>
+    <div class="content-panel">
+        <div class="inner-text">
+            <strong>Platz 1:</strong> Ein Buch deiner Wahl!<br><br>
+            <strong>Plätze 1-5:</strong> Zertifikat, Expertenfeedback & Tipps zur Buchvermarktung.
+        </div>
+    </div>
+
+    <button class="btn-toggle">Konditionen <span>+</span></button>
+    <div class="content-panel">
+        <div class="inner-text">
+            • 1 bis 3 Normseiten.<br>
+            • Kein menschenverachtender/diskriminierender Content.<br>
+            • Ab 18 Jahren (oder ab 16 mit Einverständnis).
+        </div>
+    </div>
+
+    <button class="btn-toggle">Datenschutz <span>+</span></button>
+    <div class="content-panel">
+        <div class="inner-text">
+            Gelesen nur durch unser Team. Keine Veröffentlichung ohne Erlaubnis. Bei Gewinn (Platz 1-5) stimmst du der Namensnennung zu.<br><br>
+            <strong>Gutes Gelingen!!!</strong>
+        </div>
+    </div>
+
+    <footer>
+        &copy; 2026 WordwideBooks &bull; Mainz Buchhandlung Café
+    </footer>
+</div>
+
+<script>
+    const acc = document.getElementsByClassName("btn-toggle");
+    for (let i = 0; i < acc.length; i++) {
+        acc[i].addEventListener("click", function() {
+            this.classList.toggle("active");
+            const panel = this.nextElementSibling;
+            const span = this.querySelector('span');
+            if (panel.style.maxHeight) {
+                panel.style.maxHeight = null;
+                span.innerText = "+";
+            } else {
+                panel.style.maxHeight = panel.scrollHeight + "px";
+                span.innerText = "-";
+            }
+        });
+    }
+</script>
+
+</body>
+</html>
